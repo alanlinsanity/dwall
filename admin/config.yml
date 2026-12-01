@@ -62,12 +62,14 @@ collections:
                   - { label: "Beds Available", value: "available" }
                   - { label: "Waitlist", value: "waitlist" }
                   - { label: "Fully Booked", value: "full" }
-              - { label: "Beds currently available", name: "availableBeds", widget: "number", value_type: "int" }
+                  - { label: "Coming Soon (not yet open)", value: "coming" }
+              - { label: "Expected opening (only for Coming Soon, e.g. 'Q3 2027')", name: "openingDate", widget: "string", required: false }
+              - { label: "Beds currently available", name: "availableBeds", widget: "number", value_type: "int", required: false }
               - { label: "Total beds", name: "beds", widget: "number", value_type: "int" }
               - { label: "Map fill scale (0–10, cosmetic only)", name: "capacityScale", widget: "number", value_type: "float", required: false }
               - { label: "Room types (e.g. '8 & 12-bed rooms')", name: "roomTypes", widget: "string" }
-              - { label: "Year built", name: "yearBuilt", widget: "string" }
-              - { label: "Distance note (e.g. '6 min to Tuas Checkpoint')", name: "distance", widget: "string" }
+              - { label: "Year built", name: "yearBuilt", widget: "string", required: false }
+              - { label: "Distance note (e.g. '6 min to Tuas Checkpoint')", name: "distance", widget: "string", required: false }
               - { label: "Main photo", name: "heroImage", widget: "image" }
               - label: "Photo gallery"
                 name: "gallery"
