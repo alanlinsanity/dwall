@@ -1,49 +1,40 @@
 {
   "dormitories": [
     {
-      "yearBuilt": "-",
-      "heroImage": "/content/uploads/hf_20260824_070901_607d7c40-2018-4f64-98d2-a9a876977834.png",
-      "lng": 103.635,
-      "summary": "A 1,200-bed dormitory serving the Tuas industrial belt, with dedicated recreation decks and on-site security. The dormitory comes with cooking facilities for residences to use.",
-      "name": "Tuas Seatown Dormitory",
-      "mapQuery": "69H Tuas South Avenue 1, Singapore",
-      "capacityScale": 9,
+      "yearBuilt": "2027",
+      "heroImage": "/content/uploads/perahu-courtyard.png",
+      "lng": 103.7035538,
+      "openingDate": "Q1 2027",
+      "summary": "A newly retrofitted 1,210-bed workers’ dormitory at 10 Perahu Road, serving Singapore’s north-west region, including Lim Chu Kang and the Sungei Kadut vicinity.",
+      "name": "Perahu Lodge",
+      "mapQuery": "10 Perahu Road, Singapore",
       "communalFacilities": [
-        "24hr Security & CCTV",
-        "On-site Sick Bay",
-        "Kitchens",
-        "Showers",
-        "Convenience Mart (Nearby)",
-        "Prayer Room",
-        "Recreation Courtyard"
+        "Cooking Facilities",
+        "Recreation Room",
+        "Minimart"
       ],
-      "beds": 1200,
+      "beds": 1210,
       "gallery": [
-        "/content/uploads/hf_20260824_070901_1ce05c4f-7ac5-4dcf-87c7-7a09d3994bd7.png",
-        "/content/uploads/hf_20260824_070423_1a327399-7ffa-4485-b0d6-61b6e7f42ef7.png",
-        "/content/uploads/hf_20260824_070442_e5950698-6e58-43e9-b28f-9b44c3cfd466.png"
+        "/content/uploads/perahu-room.png",
+        "/content/uploads/perahuroom2.png"
       ],
-      "status": "waitlist",
-      "location": "Tuas South Ave 1, Singapore",
-      "distance": "6 min to Tuas Checkpoint",
+      "status": "coming",
+      "location": "10 Perahu Road",
       "writeup": [
-        "Tuas Seatown Dormitory was designed to house workers from the surrounding marine and heavy industrial cluster, with easy access to major yards along Tuas South Avenue.",
-        "Every block is organised around a central recreation courtyard, with cross-ventilated rooms, dedicated cooking decks, and a 24-hour on-site security.",
-        "The dormitory operates under a structured welfare framework, with regular facility audits and a resident feedback channel managed directly by our operations team."
+        "A newly retrofitted 1,210-bed workers’ dormitory located at 10 Perahu Road, strategically positioned to serve Singapore’s north-west region, including Lim Chu Kang and Sungei Kadut. The development features fully air-conditioned rooms, dedicated recreation decks, cooking facilities, an on-site minimart and security.",
+        "One of the more impressive newly retrofitted workers’ dormitories in Singapore, offering a comfortable and well-equipped living environment. With fully air-conditioned accommodation, spacious recreational areas, cooking facilities and an on-site minimart, the dormitory is thoughtfully designed to enhance residents’ everyday living experience.",
+        "Located within the north-west industrial region, this 1,210-bed dormitory provides a comprehensive accommodation solution for companies operating around Sungei Kadut and Lim Chu Kang. The newly refurbished premises offer modern living quarters, recreational amenities, cooking facilities, an on-site minimart and dedicated security."
       ],
-      "id": "tuas-seatown-dormitory",
-      "vrTourUrl": "",
-      "availableBeds": 0,
+      "id": "perahu-lodge",
+      "availableBeds": 1200,
       "roomAmenities": [
-        "Bunk Bed with Board",
+        "Bed Bunk",
+        "Aircon",
         "Personal Locker",
-        "Ceiling Fans",
-        "Individual Power Socket",
-        "Window with Natural Ventilation"
+        "Ensuite Toilets & Showers"
       ],
-      "videoTourUrl": "",
-      "roomTypes": "8 & 12-bed rooms",
-      "lat": 1.3143599591546382
+      "roomTypes": "5, 6, 7, 9, 10, 11, 12 Bed Ensuite Rooms (Aircon)",
+      "lat": 1.429203
     },
     {
       "yearBuilt": "2025",
@@ -126,6 +117,51 @@
       "videoTourUrl": "",
       "roomTypes": "12 to 20 pax rooms",
       "lat": 1.3369518984008721
+    },
+    {
+      "yearBuilt": "-",
+      "heroImage": "/content/uploads/hf_20260824_070901_607d7c40-2018-4f64-98d2-a9a876977834.png",
+      "lng": 103.635,
+      "summary": "A 1,200-bed dormitory serving the Tuas industrial belt, with dedicated recreation decks and on-site security. The dormitory comes with cooking facilities for residences to use.",
+      "name": "Tuas Seatown Dormitory",
+      "mapQuery": "69H Tuas South Avenue 1, Singapore",
+      "capacityScale": 9,
+      "communalFacilities": [
+        "24hr Security & CCTV",
+        "On-site Sick Bay",
+        "Kitchens",
+        "Showers",
+        "Convenience Mart (Nearby)",
+        "Prayer Room",
+        "Recreation Courtyard"
+      ],
+      "beds": 1200,
+      "gallery": [
+        "/content/uploads/hf_20260824_070901_1ce05c4f-7ac5-4dcf-87c7-7a09d3994bd7.png",
+        "/content/uploads/hf_20260824_070423_1a327399-7ffa-4485-b0d6-61b6e7f42ef7.png",
+        "/content/uploads/hf_20260824_070442_e5950698-6e58-43e9-b28f-9b44c3cfd466.png"
+      ],
+      "status": "waitlist",
+      "location": "Tuas South Ave 1, Singapore",
+      "distance": "6 min to Tuas Checkpoint",
+      "writeup": [
+        "Tuas Seatown Dormitory was designed to house workers from the surrounding marine and heavy industrial cluster, with easy access to major yards along Tuas South Avenue.",
+        "Every block is organised around a central recreation courtyard, with cross-ventilated rooms, dedicated cooking decks, and a 24-hour on-site security.",
+        "The dormitory operates under a structured welfare framework, with regular facility audits and a resident feedback channel managed directly by our operations team."
+      ],
+      "id": "tuas-seatown-dormitory",
+      "vrTourUrl": "",
+      "availableBeds": 0,
+      "roomAmenities": [
+        "Bunk Bed with Board",
+        "Personal Locker",
+        "Ceiling Fans",
+        "Individual Power Socket",
+        "Window with Natural Ventilation"
+      ],
+      "videoTourUrl": "",
+      "roomTypes": "8 & 12-bed rooms",
+      "lat": 1.3143599591546382
     },
     {
       "yearBuilt": "2025",
@@ -226,42 +262,6 @@
       ],
       "roomTypes": "12-Bed Ensuite",
       "lat": 1.3668342063003225
-    },
-    {
-      "yearBuilt": "2027",
-      "heroImage": "/content/uploads/perahu-courtyard.png",
-      "lng": 103.7035538,
-      "openingDate": "Q1 2027",
-      "summary": "A newly retrofitted 1,210-bed workers’ dormitory at 10 Perahu Road, serving Singapore’s north-west region, including Lim Chu Kang and the Sungei Kadut vicinity.",
-      "name": "Perahu Lodge",
-      "mapQuery": "10 Perahu Road, Singapore",
-      "communalFacilities": [
-        "Cooking Facilities",
-        "Recreation Room",
-        "Minimart"
-      ],
-      "beds": 1210,
-      "gallery": [
-        "/content/uploads/perahu-room.png",
-        "/content/uploads/perahuroom2.png"
-      ],
-      "status": "coming",
-      "location": "10 Perahu Road",
-      "writeup": [
-        "A newly retrofitted 1,210-bed workers’ dormitory located at 10 Perahu Road, strategically positioned to serve Singapore’s north-west region, including Lim Chu Kang and Sungei Kadut. The development features fully air-conditioned rooms, dedicated recreation decks, cooking facilities, an on-site minimart and security.",
-        "One of the more impressive newly retrofitted workers’ dormitories in Singapore, offering a comfortable and well-equipped living environment. With fully air-conditioned accommodation, spacious recreational areas, cooking facilities and an on-site minimart, the dormitory is thoughtfully designed to enhance residents’ everyday living experience.",
-        "Located within the north-west industrial region, this 1,210-bed dormitory provides a comprehensive accommodation solution for companies operating around Sungei Kadut and Lim Chu Kang. The newly refurbished premises offer modern living quarters, recreational amenities, cooking facilities, an on-site minimart and dedicated security."
-      ],
-      "id": "perahu-lodge",
-      "availableBeds": 1200,
-      "roomAmenities": [
-        "Bed Bunk",
-        "Aircon",
-        "Personal Locker",
-        "Ensuite Toilets & Showers"
-      ],
-      "roomTypes": "5, 6, 7, 9, 10, 11, 12 Bed Ensuite Rooms (Aircon)",
-      "lat": 1.429203
     }
   ]
 }
