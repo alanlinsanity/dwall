@@ -74,6 +74,11 @@
   ]
 }
 </script>
+<style>
+.avail-badge.avail-coming{background:#E8EEF7;color:#0E376B}
+.avail-badge.avail-coming .dot{background:#0E376B}
+.map-legend .dot.c-coming{background:#fff;border:2px dashed var(--navy)}
+</style>
 </head>
 <body>
 
@@ -135,6 +140,7 @@
       </div>
       <div class="map-legend">
         <span class="item"><span class="dot c-navy"></span>Dormitories</span>
+        <span class="item"><span class="dot c-coming"></span>Coming soon</span>
         <span class="item"><span class="dot c-gold"></span>TWL Hospitality hostels</span>
       </div>
     </div>
@@ -333,10 +339,17 @@
 
 <script src="js/site-config.js?v=28"></script>
 <script src="js/load-content.js?v=28"></script>
-<script src="js/main.js?v=28"></script>
+<script src="js/main.js?v=29"></script>
 <script>
 window.CONTENT_READY.then(function(){
   function dormCardHTML(d, i){
+    const coming = d.status === "coming";
+    const badge = coming
+      ? `<span class="avail-badge avail-coming"><i class="dot"></i>Coming ${d.openingDate || "soon"}</span>`
+      : availabilityBadgeHTML(d.status);
+    const sub = coming
+      ? `${d.roomTypes || ""} · Opening ${d.openingDate || "soon"}`
+      : `${d.roomTypes} · Built ${d.yearBuilt}`;
     return `<a class="card" href="/detail?type=dormitory&id=${d.id}">
       <div class="thumb">
         <img src="${bustImg(d.heroImage, 800)}" alt="${d.name}" loading="lazy" decoding="async">
@@ -344,12 +357,12 @@ window.CONTENT_READY.then(function(){
       </div>
       <div class="body">
         <h3>${d.name}</h3>
-        <p class="loc">${d.roomTypes} · Built ${d.yearBuilt}</p>
+        <p class="loc">${sub}</p>
         <p>${d.summary}</p>
-        ${availabilityBadgeHTML(d.status)}
+        ${badge}
         <div class="foot">
           ${specPlateHTML(i + 1, d.beds.toLocaleString(), "total beds")}
-          <span class="view">Check availability →</span>
+          <span class="view">${coming ? "Register interest →" : "Check availability →"}</span>
         </div>
       </div>
     </a>`;
@@ -426,6 +439,6 @@ window.CONTENT_READY.then(function(){
 }); // end CONTENT_READY.then
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/site-map.js?v=30"></script>
+<script src="js/site-map.js?v=31"></script>
 </body>
 </html>
