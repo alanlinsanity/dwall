@@ -82,6 +82,12 @@
 </head>
 <body>
 
+<!-- Registers the enquiry form with Netlify Forms (submissions are sent by js/main.js). Do not remove. -->
+<form name="enquiry" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+  <input name="bot-field"><input name="name"><input name="company"><input name="headcount"><input name="email">
+  <input name="property"><input name="listing"><textarea name="message"></textarea><input name="page">
+</form>
+
 <nav class="site-nav">
   <div class="wrap">
     <a href="/" class="brand"><img src="assets/logo.png" alt="D Wall"></a>
@@ -339,7 +345,7 @@
 
 <script src="js/site-config.js?v=28"></script>
 <script src="js/load-content.js?v=28"></script>
-<script src="js/main.js?v=29"></script>
+<script src="js/main.js?v=30"></script>
 <script>
 window.CONTENT_READY.then(function(){
   function dormCardHTML(d, i){
