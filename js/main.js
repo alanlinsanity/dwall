@@ -120,14 +120,32 @@ function initEnquiryForms(){
   document.querySelectorAll("form[data-enquiry-form]").forEach(form=>{
     form.addEventListener("submit", (e)=>{
       e.preventDefault();
-      const data = Object.fromEntries(new FormData(form).entries());
-      console.log("Enquiry submitted (wire this up to your CRM/email):", data);
       const success = form.parentElement.querySelector(".form-success") || form.querySelector(".form-success");
-      form.querySelectorAll("input, textarea, select").forEach(el => { if(el.type !== "hidden") el.value = ""; });
-      if(success){
-        success.style.display = "block";
-        setTimeout(()=>{ success.style.display = "none"; }, 6000);
-      }
+      const btn = form.querySelector("button[type=submit]");
+      const okText = success ? success.textContent : "";
+      const data = new FormData(form);
+      data.append("form-name", "enquiry");   // matches the hidden form in index.html that Netlify Forms picks up
+      data.append("page", window.location.href);
+      if(btn){ btn.disabled = true; }
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(data).toString()
+      }).then(r=>{
+        if(!r.ok) throw new Error("HTTP " + r.status);
+        form.querySelectorAll("input, textarea, select").forEach(el => { if(el.type !== "hidden") el.value = ""; });
+        if(success){
+          success.textContent = okText;
+          success.style.display = "block";
+          setTimeout(()=>{ success.style.display = "none"; }, 8000);
+        }
+      }).catch(()=>{
+        if(success){
+          success.textContent = "Sorry, that didn't go through. Please call " + CONTACT_INFO.phone + " or email " + CONTACT_INFO.email + ".";
+          success.style.display = "block";
+          setTimeout(()=>{ success.style.display = "none"; success.textContent = okText; }, 10000);
+        }
+      }).finally(()=>{ if(btn){ btn.disabled = false; } });
     });
   });
 }
