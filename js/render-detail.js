@@ -28,7 +28,10 @@ window.CONTENT_READY.then(function(){
       </div>
     </div>`;
 
-  const statusLabel = { available: "Beds Available", waitlist: "Waitlist", full: "Fully Booked" }[item.status] || "—";
+  const isComing = type !== "hostel" && item.status === "coming";
+  const openingLabel = item.openingDate ? "Coming " + item.openingDate : "Coming Soon";
+  const statusLabel = isComing ? openingLabel : ({ available: "Beds Available", waitlist: "Waitlist", full: "Fully Booked" }[item.status] || "—");
+  const dash = v => (v === undefined || v === null || v === "" ? "—" : v);
 
   // ---- Fact row (dormitories get the full operational stats; hostels get a lighter set) ----
   const factRowHTML = type === "hostel"
@@ -41,8 +44,8 @@ window.CONTENT_READY.then(function(){
          <div class="fact"><span class="v">${item.beds.toLocaleString()}</span><span class="k">Total beds</span></div>
          <div class="fact"><span class="v">${statusLabel}</span><span class="k">Status</span></div>
          <div class="fact"><span class="v">${item.roomTypes}</span><span class="k">Room types</span></div>
-         <div class="fact"><span class="v">${item.yearBuilt}</span><span class="k">Built</span></div>
-         <div class="fact"><span class="v">${item.distance}</span><span class="k">Nearest checkpoint</span></div>
+         <div class="fact"><span class="v">${isComing ? dash(item.openingDate) : dash(item.yearBuilt)}</span><span class="k">${isComing ? "Expected opening" : "Built"}</span></div>
+         ${item.distance ? `<div class="fact"><span class="v">${item.distance}</span><span class="k">Nearest checkpoint</span></div>` : ""}
        </div>`;
 
   // ---- Write-up ----
@@ -86,8 +89,8 @@ window.CONTENT_READY.then(function(){
   // ---- Enquiry form ----
   const enquiryHTML = `
     <div class="side-card" id="enquire">
-      <h3>${type === "hostel" ? `Enquire about ${item.name}` : "Check availability"}</h3>
-      ${type !== "hostel" ? availabilityBadgeHTML(item.status) : ""}
+      <h3>${type === "hostel" ? `Enquire about ${item.name}` : (isComing ? "Register interest" : "Check availability")}</h3>
+      ${type !== "hostel" ? (isComing ? availabilityBadgeHTML("coming").replace("Coming Soon", openingLabel) : availabilityBadgeHTML(item.status)) : ""}
       <form data-enquiry-form style="margin-top:${type !== "hostel" ? "16px" : "0"};">
         <input type="hidden" name="listing" value="${item.name}">
         <div class="form-row">
@@ -106,7 +109,7 @@ window.CONTENT_READY.then(function(){
           <label for="d-message">Message</label>
           <textarea id="d-message" name="message" placeholder="Number of beds needed, preferred move-in date..."></textarea>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">${type === "hostel" ? "Send enquiry" : "Check availability"}</button>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">${type === "hostel" ? "Send enquiry" : (isComing ? "Register interest" : "Check availability")}</button>
         <div class="form-success">Thanks — your enquiry has been noted. We'll be in touch shortly.</div>
       </form>
     </div>`;
@@ -119,7 +122,7 @@ window.CONTENT_READY.then(function(){
         <h1 style="margin-top:10px; font-size:clamp(1.8rem,3.4vw,2.6rem);">${item.name}</h1>
         <div class="detail-loc">📍 ${item.location}</div>
       </div>
-      <a href="${type === "hostel" ? "/#contact" : "#enquire"}" class="btn btn-outline">${type === "hostel" ? "Enquire now" : "Check availability"}</a>
+      <a href="${type === "hostel" ? "/#contact" : "#enquire"}" class="btn btn-outline">${type === "hostel" ? "Enquire now" : (isComing ? "Register interest" : "Check availability")}</a>
     </div>
 
     ${galleryHTML}
