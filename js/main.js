@@ -33,8 +33,12 @@ function specPlateHTML(indexNo, value, labelText){
 // Renders the availability badge shown on dormitory cards and detail
 // pages — one of exactly three states: "Beds Available", "Waitlist",
 // or "Fully Booked". Set each dormitory's `status` field in data.js
-// (values: "available" | "waitlist" | "full") to control this.
+// (values: "available" | "waitlist" | "full" | "coming") to control this.
 function availabilityBadgeHTML(status){
+  if(status === "coming"){
+    // Inline styles so this works on every page without a CSS change.
+    return `<span class="avail-badge avail-coming" style="background:#E8EEF7;color:#0E376B"><i class="dot" style="background:#0E376B"></i>Coming Soon</span>`;
+  }
   if(status === "waitlist"){
     return `<span class="avail-badge avail-waitlist"><i class="dot"></i>Waitlist</span>`;
   }
