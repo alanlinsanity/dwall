@@ -11,7 +11,9 @@
       "communalFacilities": [
         "Cooking Facilities",
         "Recreation Room",
-        "Minimart"
+        "Minimart",
+        "Canteen",
+        "Carpark"
       ],
       "beds": 1210,
       "gallery": [
@@ -30,10 +32,12 @@
       "id": "perahu-lodge",
       "availableBeds": 1200,
       "roomAmenities": [
-        "Bed Bunk",
-        "Aircon",
+        " Bunk Bed",
         "Personal Locker",
-        "Ensuite Toilets & Showers"
+        "Wall Fan",
+        "Aircon",
+        "Ensuite Toilets & Showers",
+        "Laundry Machine"
       ],
       "roomTypes": "5 to 12 Bedder Ensuite Rooms",
       "lat": 1.429203
