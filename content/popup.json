@@ -1,9 +1,10 @@
 {
   "enabled": true,
-  "image": "",
-  "eyebrow": "New dormitories coming soon",
-  "headline": "Reserve beds in our upcoming dormitories",
-  "text": "Two new D Wall dormitories are on the way. Register your interest now and our leasing team will get back to you within one working day.",
-  "buttonText": "Register interest",
-  "buttonLink": "/#contact"
+  "image": "/content/uploads/perahu-lodge-popup.png",
+  "alt": "Perahu Lodge, 10 Perahu Road \u2013 coming soon Q1 2027, taking reservations now. Call 6299 5880.",
+  "eyebrow": "",
+  "headline": "",
+  "text": "",
+  "buttonText": "",
+  "buttonLink": "/detail?type=dormitory&id=perahu-lodge"
 }
