@@ -45,7 +45,8 @@ collections:
           - { label: "Show the pop-up?", name: "enabled", widget: "boolean", default: true }
           - { label: "Image (optional, wide photo works best)", name: "image", widget: "image", required: false }
           - { label: "Small heading above title", name: "eyebrow", widget: "string", required: false }
-          - { label: "Headline", name: "headline", widget: "string" }
+          - { label: "Headline (leave blank to show just the image, e.g. a poster)", name: "headline", widget: "string", required: false }
+          - { label: "Image description (for screen readers)", name: "alt", widget: "string", required: false }
           - { label: "Text", name: "text", widget: "text", required: false }
           - { label: "Button text", name: "buttonText", widget: "string", required: false }
           - { label: "Button link (e.g. /#contact or /detail?type=dormitory&id=...)", name: "buttonLink", widget: "string", required: false }
