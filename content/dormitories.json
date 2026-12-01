@@ -226,6 +226,42 @@
       ],
       "roomTypes": "12-Bed Ensuite",
       "lat": 1.3668342063003225
+    },
+    {
+      "yearBuilt": "2027",
+      "heroImage": "/content/uploads/perahu-courtyard.png",
+      "lng": 103.7035538,
+      "openingDate": "Q1 2027",
+      "summary": "A newly retrofitted 1,210-bed workers’ dormitory at 10 Perahu Road, serving Singapore’s north-west region, including Lim Chu Kang and the Sungei Kadut vicinity.\n\nOne of the more attractive dormitories in the area, offering a comfortable living environment with fully air-conditioned rooms, dedicated recreation decks, cooking facilities, an on-site minimart and security.",
+      "name": "Perahu Lodge",
+      "mapQuery": "10 Perahu Road, Singapore",
+      "communalFacilities": [
+        "Cooking Facilities",
+        "Recreation Room",
+        "Minimart"
+      ],
+      "beds": 1210,
+      "gallery": [
+        "/content/uploads/perahu-room.png",
+        "/content/uploads/perahuroom2.png"
+      ],
+      "status": "coming",
+      "location": "10 Perahu Road",
+      "writeup": [
+        "A newly retrofitted 1,210-bed workers’ dormitory located at 10 Perahu Road, strategically positioned to serve Singapore’s north-west region, including Lim Chu Kang and Sungei Kadut. The development features fully air-conditioned rooms, dedicated recreation decks, cooking facilities, an on-site minimart and security.",
+        "One of the more impressive newly retrofitted workers’ dormitories in Singapore, offering a comfortable and well-equipped living environment. With fully air-conditioned accommodation, spacious recreational areas, cooking facilities and an on-site minimart, the dormitory is thoughtfully designed to enhance residents’ everyday living experience.",
+        "Located within the north-west industrial region, this 1,210-bed dormitory provides a comprehensive accommodation solution for companies operating around Sungei Kadut and Lim Chu Kang. The newly refurbished premises offer modern living quarters, recreational amenities, cooking facilities, an on-site minimart and dedicated security."
+      ],
+      "id": "perahu-lodge",
+      "availableBeds": 1200,
+      "roomAmenities": [
+        "Bed Bunk",
+        "Aircon",
+        "Personal Locker",
+        "Ensuite Toilets & Showers"
+      ],
+      "roomTypes": "5, 6, 7, 9, 10, 11, 12 Bed Ensuite Rooms (Aircon)",
+      "lat": 1.429203
     }
   ]
 }
