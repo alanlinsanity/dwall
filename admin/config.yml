@@ -62,7 +62,7 @@ collections:
                   - { label: "Beds Available", value: "available" }
                   - { label: "Waitlist", value: "waitlist" }
                   - { label: "Fully Booked", value: "full" }
-                  - { label: "Coming Soon (not yet open)", value: "coming" }
+                  - { label: "Coming Soon", value: "coming" }
               - { label: "Expected opening (only for Coming Soon, e.g. 'Q3 2027')", name: "openingDate", widget: "string", required: false }
               - { label: "Beds currently available", name: "availableBeds", widget: "number", value_type: "int", required: false }
               - { label: "Total beds", name: "beds", widget: "number", value_type: "int" }
