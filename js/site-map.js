@@ -37,6 +37,11 @@ window.CONTENT_READY.then(function(){
   }
 
   const navyIcon = pinIcon("var(--navy)");
+  const comingIcon = L.divIcon({
+    className: "",
+    html: '<div class="map-pin-dot" style="width:16px;height:16px;background:#fff;border:2px dashed #0E376B;box-sizing:border-box;"></div>',
+    iconSize: [16, 16], iconAnchor: [8, 8], popupAnchor: [0, -8]
+  });
   const goldIcon = pinIcon("var(--yellow)");
 
   // Anchor the visible area to the whole of Singapore (roughly Tuas in
@@ -51,12 +56,16 @@ window.CONTENT_READY.then(function(){
   function addPin(item, kind){
     if(typeof item.lat !== "number" || typeof item.lng !== "number") return;
     const isDorm = kind === "dormitory";
-    const icon = isDorm ? navyIcon : goldIcon;
+    const coming = isDorm && item.status === "coming";
+    const icon = coming ? comingIcon : (isDorm ? navyIcon : goldIcon);
     const detailUrl = `/detail?type=${kind}&id=${item.id}`;
-    const statLine = isDorm ? `${item.beds.toLocaleString()} beds` : "Backpacker hostel";
+    const bedsTxt = item.beds ? `${Number(item.beds).toLocaleString()} beds` : "";
+    const statLine = coming
+      ? `Opening ${item.openingDate || "soon"}${bedsTxt ? " · " + bedsTxt : ""}`
+      : (isDorm ? bedsTxt : "Backpacker hostel");
 
     const popupHTML = `<div class="map-pin-popup">
-      <span class="kind ${isDorm ? "dorm" : "hostel"}">${isDorm ? "D Wall dormitory" : "TWL Hospitality"}</span>
+      <span class="kind ${isDorm ? "dorm" : "hostel"}">${coming ? "Coming soon" : (isDorm ? "D Wall dormitory" : "TWL Hospitality")}</span>
       <span class="name">${item.name}</span>
       <span class="meta">${item.location} · ${statLine}</span>
       <a href="${detailUrl}">View details →</a>
