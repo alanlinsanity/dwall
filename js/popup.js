@@ -26,6 +26,8 @@
       .dw-pop-card{position:relative;background:#fff;border-radius:22px;max-width:460px;width:100%;overflow:hidden;box-shadow:0 24px 60px rgba(8,37,72,.4);transform:translateY(14px);transition:transform .25s ease;max-height:92vh;overflow-y:auto}
       .dw-pop.in .dw-pop-card{transform:none}
       .dw-pop-img{display:block}
+      .dw-pop-card.poster{max-width:min(480px,92vw);overflow:hidden}
+      .dw-pop-card.poster img{aspect-ratio:auto;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#0E376B}
       .dw-pop-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
       .dw-pop-body{padding:28px 28px 30px;text-align:center}
       .dw-pop-eyebrow{font:700 12.5px/1 var(--font-body,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:#A47E2C}
@@ -42,16 +44,18 @@
     const tgt = ext ? ' target="_blank" rel="noopener"' : "";
     const el = document.createElement("div");
     el.className = "dw-pop";
+    const poster = !!img && !cfg.headline && !cfg.text && !cfg.buttonText;
+    const alt = esc(cfg.alt || cfg.headline || "Announcement");
     el.setAttribute("role", "dialog");
     el.setAttribute("aria-modal", "true");
-    el.setAttribute("aria-label", cfg.headline || "Announcement");
+    el.setAttribute("aria-label", cfg.alt || cfg.headline || "Announcement");
     el.innerHTML = `
-      <div class="dw-pop-card">
+      <div class="dw-pop-card${poster ? " poster" : ""}">
         <button type="button" class="dw-pop-x" aria-label="Close">✕</button>
-        ${img ? (link ? `<a class="dw-pop-img" href="${esc(link)}"${tgt}><img src="${img}" alt="${esc(cfg.headline)}"></a>` : `<img src="${img}" alt="">`) : ""}
-        <div class="dw-pop-body">
+        ${img ? (link ? `<a class="dw-pop-img" href="${esc(link)}"${tgt}><img src="${img}" alt="${alt}"></a>` : `<img src="${img}" alt="${alt}">`) : ""}
+        <div class="dw-pop-body"${poster ? ' style="padding:12px 16px 14px"' : ""}>
           ${cfg.eyebrow ? `<span class="dw-pop-eyebrow">${esc(cfg.eyebrow)}</span>` : ""}
-          <h2>${esc(cfg.headline)}</h2>
+          ${cfg.headline ? `<h2>${esc(cfg.headline)}</h2>` : ""}
           ${cfg.text ? `<p>${esc(cfg.text)}</p>` : ""}
           ${cfg.buttonText ? `<a class="btn btn-primary" href="${esc(link || "/#contact")}"${tgt}>${esc(cfg.buttonText)}</a>` : ""}
           <button type="button" class="dw-pop-skip">No thanks</button>
