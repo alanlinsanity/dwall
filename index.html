@@ -84,8 +84,8 @@
 
 <!-- Registers the enquiry form with Netlify Forms (submissions are sent by js/main.js). Do not remove. -->
 <form name="enquiry" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
-  <input name="bot-field"><input name="name"><input name="company"><input name="headcount"><input name="email">
-  <input name="property"><input name="listing"><textarea name="message"></textarea><input name="page">
+  <input name="bot-field"><input name="name"><input name="company"><input name="headcount"><input name="email"><input name="phone">
+  <input name="subject"><input name="property"><input name="listing"><textarea name="message"></textarea><input name="page">
 </form>
 
 <nav class="site-nav">
@@ -128,8 +128,8 @@
     </div>
 
     <div class="hero-stats-bar">
-      <div class="hero-stat-inline"><span class="num">9</span><span class="cap">Dormitories</span></div>
-      <div class="hero-stat-inline"><span class="num">17,000</span><span class="cap">Dorm beds in pipeline</span></div>
+      <div class="hero-stat-inline"><span class="num">6</span><span class="cap">Dormitories in operation</span></div>
+      <div class="hero-stat-inline"><span class="num">12,000</span><span class="cap">Dorm beds in pipeline</span></div>
       <div class="hero-stat-inline"><span class="num">5</span><span class="cap">TWL Hostels</span></div>
       <div class="hero-stat-inline"><span class="num">350</span><span class="cap">Hostel beds</span></div>
     </div>
@@ -296,6 +296,10 @@
           <div class="form-row">
             <label for="email">Email</label>
             <input id="email" name="email" type="email" required placeholder="you@company.com">
+          </div>
+          <div class="form-row">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="e.g. +65 9123 4567">
           </div>
           <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send enquiry</button>
           <div class="form-success">Thanks — your enquiry has been noted. We'll be in touch shortly.</div>
