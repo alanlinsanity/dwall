@@ -106,6 +106,10 @@ window.CONTENT_READY.then(function(){
           <input id="d-email" name="email" type="email" required placeholder="you@company.com">
         </div>
         <div class="form-row">
+          <label for="d-phone">Phone number</label>
+          <input id="d-phone" name="phone" type="tel" required autocomplete="tel" placeholder="e.g. +65 9123 4567">
+        </div>
+        <div class="form-row">
           <label for="d-message">Message</label>
           <textarea id="d-message" name="message" placeholder="Number of beds needed, preferred move-in date..."></textarea>
         </div>
